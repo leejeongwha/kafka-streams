@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: processor
+  kafka:
+    bootstrap-servers: localhost:9092
+    streams:
+      application-id: order-processor-streams
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
